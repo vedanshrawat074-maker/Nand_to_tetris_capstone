@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hack Computer Lab – Capstone (K = 62)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:linear-gradient(160deg,#0b2a12,#1f5a24);color:#0f2214;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;color:#fff}
+.brand b{letter-spacing:.5px;font-size:17px;display:block}.brand small{color:#7be38b;font-size:11px;letter-spacing:1px}
+nav{display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:30px;padding:4px;margin:0 auto}
+nav button{background:none;border:0;color:#d8f5dc;padding:7px 14px;border-radius:20px;cursor:pointer;font:600 12px system-ui;letter-spacing:.5px}
+nav button.on{background:#fff;color:#14451b}
+.badge{background:rgba(255,255,255,.12);border:1px solid #3d8b4a;border-radius:12px;padding:4px 12px;font:700 12px ui-monospace,monospace;color:#7be38b;line-height:1.3}.badge i{color:#ffd45a;font-style:normal}
+.bt{background:#fff;color:#14451b;border:0;border-radius:20px;padding:7px 14px;font:600 13px system-ui;cursor:pointer}.bt.d{background:#14451b;color:#fff;border:1px solid #3d8b4a}.bt.s{background:#eef6ee;color:#14451b;border:1px solid #c5dcc7}.bt.on{background:#14451b;color:#fff}
+main{padding:6px 20px 30px;max-width:1100px;margin:auto}.t{display:none}.t.on{display:block}
+.card{background:#f4f9f4;border-radius:18px;padding:16px 18px;margin-bottom:14px}.tag{font:700 11px system-ui;letter-spacing:1px;color:#2c7a39;text-transform:uppercase}
+h1{margin:4px 0;font:700 28px Georgia,serif;color:#0f2e15}h2{margin:2px 0 8px;font:700 20px Georgia,serif}p{margin:4px 0;color:#3b5a40}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.c{background:#fff;border:1px solid #d3e6d5;border-radius:12px;padding:10px 12px}.c small{display:block;color:#5d7a62;font-size:12px}.c b{font-size:17px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}
+pre,textarea,input{background:#fff;color:#0f2214;border:1px solid #cfe2d1;border-radius:10px;padding:10px;font:12.5px/1.45 ui-monospace,monospace;width:100%;overflow:auto;max-height:340px}textarea{height:300px;resize:vertical}input{width:90px;padding:4px 8px}
+pre.o{background:#0e1a12;color:#9be8a8;border-color:#0e1a12}.err{color:#b3261e}.ok{color:#1b7a2f;font-weight:600}
+canvas{width:100%;image-rendering:pixelated;border:1px solid #c5dcc7;border-radius:8px;background:#fff}
+@media(min-width:800px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style></head><body>
+<header><div class="brand"><b>HACK COMPUTER LAB</b><small>NAND TO TETRIS • ETCNTC301 • KRMU</small></div>
+<nav id="nv"><button data-t="h" class="on">HOME</button><button data-t="a">PART A</button><button data-t="b">PART B</button><button data-t="c">PART C</button><button data-t="s">SUBMISSION</button></nav>
+<div class="badge" id="bd"></div><button class="bt" id="emu">▶ Box Emulator</button></header>
+<main>
+<section class="t on" id="h"><div class="card"><span class="tag">Capstone · 10 marks · individual</span><h1>Make the Hack Computer Draw a Box</h1>
+<p id="who"></p><p>Every dimension and address below comes from the last two digits of the roll number.</p></div>
+<div class="card"><h2>Personal parameters</h2><div class="g" id="cards"></div>
+<div class="row"><b>Move the box down</b><input id="mv" type="number" value="10"> rows → <span id="mvo"></span></div></div></section>
+
+<section class="t" id="a"><div class="card"><span class="tag">Part A · Hardware description language (2.5 marks)</span><h1>Hack Computer HDL Architecture</h1>
+<p>CPU, Memory and the top-level Computer chip. Test with CPU.tst, Memory.tst and ComputerAdd/Max/Rect.tst in the official simulator.</p>
+<div class="row" id="hb"></div><div class="row"><button class="bt s" id="hc">Copy HDL</button><button class="bt d" id="hd">Download</button></div><pre id="hdl"></pre></div></section>
+
+<section class="t" id="b"><div class="card"><span class="tag">Part B · Python assembler &amp; translator studio (3.0 marks)</span><h1>Hack Two-Pass Assembler Playground</h1>
+<p>Pass 1 records labels, pass 2 translates to 16 bits and allocates variables from RAM 16. Feature (K mod 3 = 2): duplicate-label warning.</p>
+<div class="row"><b>Load preset:</b><span id="pb"></span></div>
+<div class="two"><div><textarea id="src" spellcheck="false"></textarea><small id="ln"></small></div>
+<div><div class="row"><button class="bt on" data-o="hack">16-Bit Machine Code (.hack)</button><button class="bt s" data-o="sym">Symbol Table</button><button class="bt s" data-o="py">Python Script</button></div>
+<pre class="o" id="out"></pre><div class="row"><button class="bt s" id="oc">Copy</button><button class="bt d" id="od">Download</button></div></div></div>
+<p>Status: <span id="st"></span></p><pre id="msg"></pre>
+<div class="row"><button class="bt d" id="dpy">Download assembler.py</button></div></div></section>
+
+<section class="t" id="c"><div class="card"><span class="tag">Part C · Box program (2.5 marks)</span><h1>Hack CPU &amp; Screen Emulator</h1><p id="ch"></p>
+<canvas id="scr" width="512" height="256"></canvas>
+<div class="row"><button class="bt d" id="hold">HOLD KEY TO DRAW BOX</button><button class="bt s" id="pz">Pause</button><button class="bt s" id="rs">Assemble &amp; reset</button></div>
+<p>Or click the page and hold any keyboard key. Box = rows <span id="rr"></span>.</p><pre id="reg"></pre></div></section>
+
+<section class="t" id="s"><div class="card"><span class="tag">Deliverables</span><h1>Assignment Deliverables Package</h1>
+<div class="row" id="sd"></div><div id="ck"></div></div></section>
+</main>
+<script>
+const FILES={"CPU.hdl": "// CPU.hdl - Hack CPU (built from ALU, ARegister, DRegister, PC and basic gates)\nCHIP CPU {\n    IN  inM[16], instruction[16], reset;\n    OUT outM[16], writeM, addressM[15], pc[15];\n\n    PARTS:\n    // instruction[15]=0 -> A-instruction, =1 -> C-instruction\n    Not(in=instruction[15], out=isA);\n\n    // A register: load on A-instruction, or C-instruction with d1 (bit 5)\n    Mux16(a=aluOut, b=instruction, sel=isA, out=aIn);\n    And(a=instruction[15], b=instruction[5], out=destA);\n    Or(a=isA, b=destA, out=loadA);\n    ARegister(in=aIn, load=loadA, out=aOut, out[0..14]=addressM);\n\n    // ALU second input: A or M, chosen by the 'a' bit (bit 12)\n    Mux16(a=aOut, b=inM, sel=instruction[12], out=aluY);\n\n    // D register: load on C-instruction with d2 (bit 4)\n    And(a=instruction[15], b=instruction[4], out=loadD);\n    DRegister(in=aluOut, load=loadD, out=dOut);\n\n    ALU(x=dOut, y=aluY,\n        zx=instruction[11], nx=instruction[10],\n        zy=instruction[9],  ny=instruction[8],\n        f=instruction[7],   no=instruction[6],\n        out=aluOut, out=outM, zr=zr, ng=ng);\n\n    // write to memory: C-instruction with d3 (bit 3)\n    And(a=instruction[15], b=instruction[3], out=writeM);\n\n    // jump logic: j1 (bit 2) = out<0, j2 (bit 1) = out=0, j3 (bit 0) = out>0\n    Or(a=zr, b=ng, out=zrOrNg);\n    Not(in=zrOrNg, out=ps);\n    And(a=instruction[2], b=ng, out=jLT);\n    And(a=instruction[1], b=zr, out=jEQ);\n    And(a=instruction[0], b=ps, out=jGT);\n    Or(a=jLT, b=jEQ, out=jLE);\n    Or(a=jLE, b=jGT, out=jumpCond);\n    And(a=instruction[15], b=jumpCond, out=doJump);\n\n    PC(in=aOut, load=doJump, inc=true, reset=reset, out[0..14]=pc);\n}\n", "Memory.hdl": "// Memory.hdl - 0..16383 RAM, 16384..24575 Screen, 24576 Keyboard\nCHIP Memory {\n    IN  in[16], load, address[15];\n    OUT out[16];\n\n    PARTS:\n    DMux(in=load, sel=address[14], a=loadRam, b=loadIO);\n    DMux(in=loadIO, sel=address[13], a=loadScreen, b=loadKbd);\n\n    RAM16K(in=in, load=loadRam, address=address[0..13], out=ramOut);\n    Screen(in=in, load=loadScreen, address=address[0..12], out=screenOut);\n    Keyboard(out=kbdOut);\n\n    // address[14..13]: 00,01 -> RAM, 10 -> Screen, 11 -> Keyboard\n    Mux4Way16(a=ramOut, b=ramOut, c=screenOut, d=kbdOut,\n              sel=address[13..14], out=out);\n}\n", "Computer.hdl": "// Computer.hdl - ROM32K + CPU + Memory\nCHIP Computer {\n    IN reset;\n\n    PARTS:\n    ROM32K(address=pc, out=instruction);\n    CPU(inM=memOut, instruction=instruction, reset=reset,\n        outM=outM, writeM=writeM, addressM=addressM, pc=pc);\n    Memory(in=outM, load=writeM, address=addressM, out=memOut);\n}\n", "ALU.hdl": "// ALU.hdl - Project 2 ALU (zero/negate inputs, add or and, negate output, zr/ng flags)\n// Note: CPU.hdl in this capstone uses the built-in ALU; this is the gate-level version.\nCHIP ALU {\n    IN  x[16], y[16], zx, nx, zy, ny, f, no;\n    OUT out[16], zr, ng;\n\n    PARTS:\n    Mux16(a=x, b=false, sel=zx, out=x1);\n    Not16(in=x1, out=nx1);\n    Mux16(a=x1, b=nx1, sel=nx, out=x2);\n    Mux16(a=y, b=false, sel=zy, out=y1);\n    Not16(in=y1, out=ny1);\n    Mux16(a=y1, b=ny1, sel=ny, out=y2);\n    And16(a=x2, b=y2, out=andxy);\n    Add16(a=x2, b=y2, out=addxy);\n    Mux16(a=andxy, b=addxy, sel=f, out=fout);\n    Not16(in=fout, out=nfout);\n    Mux16(a=fout, b=nfout, sel=no, out=out, out[15]=ng, out[0..7]=lo, out[8..15]=hi);\n    Or8Way(in=lo, out=o1);\n    Or8Way(in=hi, out=o2);\n    Or(a=o1, b=o2, out=nz);\n    Not(in=nz, out=zr);\n}\n", "assembler.py": "#!/usr/bin/env python3\n\"\"\"Hack assembler (two-pass).  Usage: python assembler.py Prog.asm [Prog.hack]\n\nPass 1: strip comments/blank lines, record labels -> instruction addresses.\nPass 2: translate to 16-bit binary, resolve labels, allocate variables from 16.\nExtra feature (K = 62, K mod 3 = 2): warn if the same label is defined twice.\n\"\"\"\nimport sys\n\nCOMP = {\n    '0': '0101010', '1': '0111111', '-1': '0111010',\n    'D': '0001100', 'A': '0110000', '!D': '0001101', '!A': '0110001',\n    '-D': '0001111', '-A': '0110011', 'D+1': '0011111', 'A+1': '0110111',\n    'D-1': '0001110', 'A-1': '0110010', 'D+A': '0000010', 'D-A': '0010011',\n    'A-D': '0000111', 'D&A': '0000000', 'D|A': '0010101',\n    'M': '1110000', '!M': '1110001', '-M': '1110011', 'M+1': '1110111',\n    'M-1': '1110010', 'D+M': '1000010', 'D-M': '1010011', 'M-D': '1000111',\n    'D&M': '1000000', 'D|M': '1010101',\n}\ndef dest_bits(dest):\n    \"\"\"Accept the letters A, D, M in any order (MD, DM, AM, MA, ...).\"\"\"\n    if len(set(dest)) != len(dest) or any(ch not in 'ADM' for ch in dest):\n        raise ValueError('invalid destination: ' + dest)\n    return ('1' if 'A' in dest else '0') + ('1' if 'D' in dest else '0') + \\\n           ('1' if 'M' in dest else '0')\n\nJUMP = {'': '000', 'JGT': '001', 'JEQ': '010', 'JGE': '011',\n        'JLT': '100', 'JNE': '101', 'JLE': '110', 'JMP': '111'}\n\n\ndef predefined():\n    table = {'SP': 0, 'LCL': 1, 'ARG': 2, 'THIS': 3, 'THAT': 4,\n             'SCREEN': 16384, 'KBD': 24576}\n    for i in range(16):\n        table['R%d' % i] = i\n    return table\n\n\ndef clean(line):\n    \"\"\"Remove comments and all whitespace.\"\"\"\n    return ''.join(line.split('//')[0].split())\n\n\ndef first_pass(lines, symbols):\n    \"\"\"Record labels. Returns list of (line_number, instruction).\"\"\"\n    instructions = []\n    label_lines = {}\n    address = 0\n    for num, raw in enumerate(lines, 1):\n        line = clean(raw)\n        if not line:\n            continue\n        if line.startswith('(') and line.endswith(')'):\n            label = line[1:-1]\n            if label in label_lines:\n                # --- extra feature for K mod 3 == 2 ---\n                print(\"Warning: Line %d: duplicate label '%s' \"\n                      \"(first defined on line %d)\" % (num, label, label_lines[label]))\n            else:\n                label_lines[label] = num\n            symbols[label] = address  # later definition overrides\n        else:\n            instructions.append((num, line))\n            address += 1\n    return instructions\n\n\ndef translate_c(line):\n    dest, comp, jump = '', line, ''\n    if '=' in line:\n        dest, comp = line.split('=', 1)\n    if ';' in comp:\n        comp, jump = comp.split(';', 1)\n    if comp not in COMP or jump not in JUMP:\n        raise ValueError('invalid instruction: ' + line)\n    return '111' + COMP[comp] + dest_bits(dest) + JUMP[jump]\n\n\ndef second_pass(instructions, symbols):\n    out = []\n    next_var = 16\n    for num, line in instructions:\n        if line.startswith('@'):\n            sym = line[1:]\n            if sym.isdigit():\n                value = int(sym)\n            else:\n                if sym not in symbols:\n                    symbols[sym] = next_var\n                    next_var += 1\n                value = symbols[sym]\n            out.append(format(value, '016b'))\n        else:\n            try:\n                out.append(translate_c(line))\n            except ValueError as e:\n                sys.exit('Line %d: %s' % (num, e))\n    return out\n\n\ndef assemble(path, out_path=None):\n    with open(path) as f:\n        lines = f.read().splitlines()\n    symbols = predefined()\n    instructions = first_pass(lines, symbols)\n    binary = second_pass(instructions, symbols)\n    out_path = out_path or path.rsplit('.', 1)[0] + '.hack'\n    with open(out_path, 'w') as f:\n        f.write('\\n'.join(binary) + '\\n')\n    return out_path\n\n\nif __name__ == '__main__':\n    if len(sys.argv) < 2:\n        sys.exit('Usage: python assembler.py Prog.asm [Prog.hack]')\n    print('Wrote', assemble(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))\n", "Box.asm": "// Box.asm  (K = 62)\n// Draws a black box while any key is pressed, erases it when released.\n// Start row = 62  -> start address = SCREEN + 32*62 = 16384 + 1984 = 18368\n// Height = 20 rows\n// Width  = 16 * ((62 mod 4) + 1) = 48 pixels = 3 words per row\n\n(LOOP)\n    @KBD\n    D=M\n    @DRAW\n    D;JNE           // key pressed -> draw black\n    @color\n    M=0             // no key -> color = white (erase)\n    @PAINT\n    0;JMP\n(DRAW)\n    @color\n    M=-1            // color = black\n(PAINT)\n    @18368          // address of row 62, column 0\n    D=A\n    @addr\n    M=D\n    @20\n    D=A\n    @rows\n    M=D             // rows = 20\n(ROWLOOP)\n    @color\n    D=M\n    @addr\n    A=M\n    M=D             // word 0 (pixels 0-15)\n    A=A+1\n    M=D             // word 1 (pixels 16-31)\n    A=A+1\n    M=D             // word 2 (pixels 32-47)\n    @32\n    D=A\n    @addr\n    M=D+M           // move to next row\n    @rows\n    M=M-1\n    D=M\n    @ROWLOOP\n    D;JGT\n    @LOOP\n    0;JMP\n", "Add.asm": "// Adds 2+3 and stores in RAM[0]\n@2\nD=A\n@3\nD=D+A\n@0\nM=D\n", "Max.asm": "// Computes R2 = max(R0, R1)  (R0,R1,R2 refer to RAM[0],RAM[1],RAM[2])\n   @R0\n   D=M              // D = first number\n   @R1\n   D=D-M            // D = first number - second number\n   @OUTPUT_FIRST\n   D;JGT            // if D>0 (first is greater) goto output_first\n   @R1\n   D=M              // D = second number\n   @OUTPUT_D\n   0;JMP            // goto output_d\n(OUTPUT_FIRST)\n   @R0\n   D=M              // D = first number\n(OUTPUT_D)\n   @R2\n   M=D              // M[2] = D (greatest number)\n(INFINITE_LOOP)\n   @INFINITE_LOOP\n   0;JMP            // infinite loop\n", "Rect.asm": "// Draws a rectangle at the top-left corner of the screen.\n// The rectangle is 16 pixels wide and R0 pixels high.\n   @0\n   D=M\n   @INFINITE_LOOP\n   D;JLE\n   @counter\n   M=D\n   @SCREEN\n   D=A\n   @address\n   M=D\n(LOOP)\n   @address\n   A=M\n   M=-1\n   @address\n   D=M\n   @32\n   D=D+A\n   @address\n   M=D\n   @counter\n   MD=M-1\n   @LOOP\n   D;JGT\n(INFINITE_LOOP)\n   @INFINITE_LOOP\n   0;JMP\n", "DupLabel.asm": "// Test for the duplicate-label warning\n(LOOP)\n@1\nD=A\n(LOOP)\n@LOOP\n0;JMP\n"};
+//CORE
+const ROLL='2501730362',NAME='Vedansh Rawat',K=+ROLL.slice(-2),W=K%4+1,ADDR=16384+32*K,F=K%3;
+const C={'0':'101010','1':'111111','-1':'111010','D':'001100','A':'110000','!D':'001101','!A':'110001','-D':'001111','-A':'110011','D+1':'011111','A+1':'110111','D-1':'001110','A-1':'110010','D+A':'000010','D-A':'010011','A-D':'000111','D&A':'000000','D|A':'010101'};
+const J={'':'000',JGT:'001',JEQ:'010',JGE:'011',JLT:'100',JNE:'101',JLE:'110',JMP:'111'};
+function asm(src){
+ const sym={SP:0,LCL:1,ARG:2,THIS:3,THAT:4,SCREEN:16384,KBD:24576};for(let i=0;i<16;i++)sym['R'+i]=i;
+ const msgs=[],ins=[],seen={};let n=0;
+ src.split('\n').forEach((raw,i)=>{const l=raw.split('//')[0].replace(/\s+/g,'');if(!l)return;           // pass 1
+  if(l[0]=='('&&l.endsWith(')')){const nm=l.slice(1,-1);
+   if(nm in seen)msgs.push(`Warning: Line ${i+1}: duplicate label '${nm}' (first defined on line ${seen[nm]})`);else seen[nm]=i+1;
+   sym[nm]=n}else{ins.push([i+1,l]);n++}});
+ let v=16;const out=[];
+ for(const[ln,l]of ins){                                                                                 // pass 2
+  if(l[0]=='@'){const a=l.slice(1);let x;if(/^\d+$/.test(a))x=+a;else{if(!(a in sym))sym[a]=v++;x=sym[a]}out.push(x.toString(2).padStart(16,'0'))}
+  else{let d='',c=l,j='';if(c.includes('='))[d,c]=c.split(/=(.*)/s);if(c.includes(';'))[c,j]=c.split(';');
+   const k=c.replace(/M/g,'A');
+   if(!(k in C)||!(j in J)||!/^[ADM]*$/.test(d)){msgs.push(`Error: Line ${ln}: invalid instruction ${l}`);continue}
+   out.push('111'+(c.includes('M')?'1':'0')+C[k]+['A','D','M'].map(r=>d.includes(r)?1:0).join('')+J[j])}}
+ return{out,sym,msgs}}
+let rom=[],ram=new Int16Array(24577),pc=0,A=0,D=0,steps=0;
+function reset(){ram.fill(0);pc=A=D=steps=0}
+function step(){const i=rom[pc];if(i===undefined){pc=0;return}
+ if(!(i&0x8000)){A=i;pc++;return}
+ const y=(i>>12&1)?ram[A&32767]:A;let t;
+ switch(i>>6&63){case 42:t=0;break;case 63:t=1;break;case 58:t=-1;break;case 12:t=D;break;case 48:t=y;break;case 13:t=~D;break;case 49:t=~y;break;case 15:t=-D;break;case 51:t=-y;break;case 31:t=D+1;break;case 55:t=y+1;break;case 14:t=D-1;break;case 50:t=y-1;break;case 2:t=D+y;break;case 19:t=D-y;break;case 7:t=y-D;break;case 0:t=D&y;break;case 21:t=D|y;break}
+ t=t<<16>>16;const d=i>>3&7,j=i&7,o=A&32767;
+ if(d&1)ram[o]=t;if(d&2)D=t;if(d&4)A=t&65535;
+ pc=((j&4&&t<0)||(j&2&&t==0)||(j&1&&t>0))?o:pc+1;steps++}
+//END
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);let tab='h',run=true,hf='CPU.hdl',ov='hack';
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()};
+const FEAT=['symbols.txt export','error messages with line numbers','duplicate-label warning'];
+$('#bd').innerHTML=`ROLL ${ROLL}<br><i>Parameter K = ${K}</i>`;$('#who').innerHTML=`<b>${NAME}</b> · Roll No. ${ROLL} · K = ${K} · School of Engineering &amp; Technology, K.R. Mangalam University`;
+$('#cards').innerHTML=[['Roll number',ROLL],['K',K],['Start row',`${K} (rows ${K}–${K+19})`],['K mod 4 → width',`${K%4} → 16 × ${W} = ${16*W} px (${W} words)`],['Start address',`16384 + 32 × ${K} = ${ADDR}`],['K mod 3 → feature',`${F} → ${FEAT[F]}`]].map(c=>`<div class="c"><small>${c[0]}</small><b>${c[1]}</b></div>`).join('');
+$('#mv').oninput=()=>{const n=+$('#mv').value||0;$('#mvo').textContent=`16384 + 32 × (${K}+${n}) = ${16384+32*(K+n)}`};$('#mv').oninput();
+$('#rr').textContent=`${K}–${K+19}, ${16*W} px wide`;$('#ch').textContent=`${NAME} · ${ROLL} · K = ${K}`;
+const go=t=>{all('#nv button,.t').forEach(e=>e.classList.remove('on'));$(`#nv [data-t=${t}]`).classList.add('on');$('#'+t).classList.add('on');tab=t};
+all('#nv button').forEach(b=>b.onclick=()=>go(b.dataset.t));$('#emu').onclick=()=>go('c');
+const HF=['CPU.hdl','Memory.hdl','Computer.hdl','ALU.hdl'];
+$('#hb').innerHTML=HF.map(f=>`<button class="bt s" data-f="${f}">${f}</button>`).join('');
+const showH=f=>{hf=f;$('#hdl').textContent=FILES[f];all('#hb button').forEach(x=>x.classList.toggle('on',x.dataset.f==f))};
+all('#hb button').forEach(b=>b.onclick=()=>showH(b.dataset.f));showH('CPU.hdl');
+$('#hc').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(FILES[hf]);$('#hd').onclick=()=>dl(hf,FILES[hf]);
+const PRE=[['Box.asm (Capstone)','Box.asm'],['Add.asm','Add.asm'],['Max.asm','Max.asm'],['Rect.asm','Rect.asm'],['Duplicate Label Test (K mod 3)','DupLabel.asm']];
+$('#pb').innerHTML=PRE.map(p=>`<button class="bt s" data-p="${p[1]}">${p[0]}</button>`).join(' ');
+all('#pb button').forEach(b=>b.onclick=()=>{$('#src').value=FILES[b.dataset.p];doAsm()});
+let last=null;
+function doAsm(){const s=$('#src').value,r=asm(s);last=r;rom=r.out.map(b=>parseInt(b,2));reset();
+ $('#ln').textContent=s.split('\n').length+' lines · '+r.out.length+' instructions';
+ const bad=r.msgs.length;$('#st').innerHTML=bad?`<span class="err">${bad} message(s)</span>`:'<span class="ok">100% Assembled Cleanly</span>';$('#msg').textContent=r.msgs.join('\n')||'No warnings or errors.';showO()}
+function showO(){if(!last)return;const t=ov=='hack'?last.out.map((b,i)=>`${String(i).padStart(3)}  ${b}  ${b[0]=='0'?'A-inst':'C-inst'}`).join('\n'):ov=='sym'?Object.entries(last.sym).slice(23).map(([k,v])=>k+' = '+v).join('\n')||'(no labels or variables)':FILES['assembler.py'];
+ $('#out').textContent=t;all('[data-o]').forEach(x=>x.classList.toggle('on',x.dataset.o==ov))}
+all('[data-o]').forEach(b=>b.onclick=()=>{ov=b.dataset.o;showO()});
+$('#oc').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('#out').textContent);
+$('#od').onclick=()=>ov=='py'?dl('assembler.py',FILES['assembler.py']):ov=='sym'?dl('symbols.txt',$('#out').textContent):dl('Box.hack',last.out.join('\n')+'\n');
+$('#dpy').onclick=()=>dl('assembler.py',FILES['assembler.py']);$('#rs').onclick=doAsm;
+$('#src').oninput=doAsm;$('#src').value=FILES['Box.asm'];doAsm();
+const DL=['Box.asm','assembler.py','CPU.hdl','Memory.hdl','Computer.hdl','ALU.hdl'];
+$('#sd').innerHTML=DL.map(f=>`<button class="bt d" data-f="${f}">↓ ${f}</button>`).join('');all('#sd button').forEach(b=>b.onclick=()=>dl(b.dataset.f,FILES[b.dataset.f]));
+$('#ck').innerHTML=['Calculated and documented K = '+K,'CPU.hdl, Memory.hdl, Computer.hdl completed and tested (CPU, Memory, ComputerAdd, ComputerMax, ComputerRect)','Python assembler tested on Add, Max, Rect, Pong','Duplicate-label warning implemented (K mod 3 = 2)','Box.asm assembled with own assembler; Box.hack generated','Box appears on key press and disappears on release','Files uploaded to GitHub capstone/ folder; report prepared; viva ready'].map(t=>`<p><label><input type="checkbox" style="width:auto"> ${t}</label></p>`).join('');
+$('#pz').onclick=()=>{run=!run;$('#pz').textContent=run?'Pause':'Resume'};
+addEventListener('keydown',e=>{if(tab=='c'){ram[24576]=e.keyCode;e.preventDefault()}});addEventListener('keyup',()=>ram[24576]=0);
+const hk=$('#hold');hk.onpointerdown=()=>ram[24576]=75;hk.onpointerup=hk.onpointerleave=()=>ram[24576]=0;
+const cx=$('#scr').getContext('2d'),img=cx.createImageData(512,256),p=img.data;
+function draw(){for(let w=0;w<8192;w++){const v=ram[16384+w],r=w>>5,c=(w&31)<<4;for(let b=0;b<16;b++){const o=(r*512+c+b)*4,x=(v>>b&1)?0:255;p[o]=p[o+1]=p[o+2]=x;p[o+3]=255}}cx.putImageData(img,0,0)}
+function frame(){if(tab=='c'){if(run)for(let i=0;i<20000;i++)step();draw();
+ $('#reg').textContent=`PC=${pc}  A=${A}  D=${D}  steps=${steps}\nRAM[16] color=${ram[16]}  RAM[17] addr=${ram[17]}  RAM[18] rows=${ram[18]}  KBD=${ram[24576]}`}requestAnimationFrame(frame)}
+frame();
+</script></body></html>

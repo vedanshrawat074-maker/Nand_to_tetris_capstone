@@ -1,0 +1,266 @@
+// Name: Vedansh Rawat | Roll No: 2501730362 | K = 62
+// Box.asm  (K = 62)
+// Draws a black box while any key is pressed, erases it when released.
+// Start row = 62  -> start address = SCREEN + 32*62 = 16384 + 1984 = 18368
+// Height = 20 rows
+// Width  = 16 * ((62 mod 4) + 1) = 48 pixels = 3 words per row
+
+(LOOP)
+    @KBD
+    D=M
+    @DRAW
+    D;JNE           // key pressed -> draw black
+    @color
+    M=0             // no key -> color = white (erase)
+    @PAINT
+    0;JMP
+(DRAW)
+    @color
+    M=-1            // color = black
+(PAINT)
+    @18368          // address of row 62, column 0
+    D=A
+    @addr
+    M=D
+    @20
+    D=A
+    @rows
+    M=D             // rows = 20
+(ROWLOOP)
+    @color
+    D=M
+    @addr
+    A=M
+    M=D             // word 0 (pixels 0-15)
+    A=A+1
+    M=D             // word 1 (pixels 16-31)
+    A=A+1
+    M=D             // word 2 (pixels 32-47)
+    @32
+    D=A
+    @addr
+    M=D+M           // move to next row
+    @rows
+    M=M-1
+    D=M
+    @ROWLOOP
+    D;JGT
+
+    // ---- Roll number: 2501730362 drawn as pixels, right of the box ----
+    // Each digit = 8 pixels wide (5 px glyph + 3 px gap), 7 rows tall.
+    // One word holds 2 digits: first digit in low byte, second in high byte.
+    // value & color: color = -1 draws the digits, color = 0 erases them.
+    // Text starts at word 4 of row 62 -> address 18372
+    @7950
+    D=A
+    @color
+    D=D&M
+    @18372
+    M=D
+    @1038
+    D=A
+    @color
+    D=D&M
+    @18373
+    M=D
+    @7967
+    D=A
+    @color
+    D=D&M
+    @18374
+    M=D
+    @7950
+    D=A
+    @color
+    D=D&M
+    @18375
+    M=D
+    @3596
+    D=A
+    @color
+    D=D&M
+    @18376
+    M=D
+    @273
+    D=A
+    @color
+    D=D&M
+    @18404
+    M=D
+    @1553
+    D=A
+    @color
+    D=D&M
+    @18405
+    M=D
+    @2064
+    D=A
+    @color
+    D=D&M
+    @18406
+    M=D
+    @2065
+    D=A
+    @color
+    D=D&M
+    @18407
+    M=D
+    @4354
+    D=A
+    @color
+    D=D&M
+    @18408
+    M=D
+    @3856
+    D=A
+    @color
+    D=D&M
+    @18436
+    M=D
+    @1049
+    D=A
+    @color
+    D=D&M
+    @18437
+    M=D
+    @1032
+    D=A
+    @color
+    D=D&M
+    @18438
+    M=D
+    @1049
+    D=A
+    @color
+    D=D&M
+    @18439
+    M=D
+    @4097
+    D=A
+    @color
+    D=D&M
+    @18440
+    M=D
+    @4104
+    D=A
+    @color
+    D=D&M
+    @18468
+    M=D
+    @1045
+    D=A
+    @color
+    D=D&M
+    @18469
+    M=D
+    @2052
+    D=A
+    @color
+    D=D&M
+    @18470
+    M=D
+    @2069
+    D=A
+    @color
+    D=D&M
+    @18471
+    M=D
+    @2063
+    D=A
+    @color
+    D=D&M
+    @18472
+    M=D
+    @4100
+    D=A
+    @color
+    D=D&M
+    @18500
+    M=D
+    @1043
+    D=A
+    @color
+    D=D&M
+    @18501
+    M=D
+    @4098
+    D=A
+    @color
+    D=D&M
+    @18502
+    M=D
+    @4115
+    D=A
+    @color
+    D=D&M
+    @18503
+    M=D
+    @1041
+    D=A
+    @color
+    D=D&M
+    @18504
+    M=D
+    @4354
+    D=A
+    @color
+    D=D&M
+    @18532
+    M=D
+    @1041
+    D=A
+    @color
+    D=D&M
+    @18533
+    M=D
+    @4354
+    D=A
+    @color
+    D=D&M
+    @18534
+    M=D
+    @4369
+    D=A
+    @color
+    D=D&M
+    @18535
+    M=D
+    @529
+    D=A
+    @color
+    D=D&M
+    @18536
+    M=D
+    @3615
+    D=A
+    @color
+    D=D&M
+    @18564
+    M=D
+    @3598
+    D=A
+    @color
+    D=D&M
+    @18565
+    M=D
+    @3586
+    D=A
+    @color
+    D=D&M
+    @18566
+    M=D
+    @3598
+    D=A
+    @color
+    D=D&M
+    @18567
+    M=D
+    @7950
+    D=A
+    @color
+    D=D&M
+    @18568
+    M=D
+
+    @LOOP
+    0;JMP
